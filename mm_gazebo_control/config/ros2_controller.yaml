@@ -1,0 +1,58 @@
+# controller_manager:
+#   ros__parameters:
+#     update_rate: 50
+
+# joint_state_broadcaster:
+#   type: joint_state_broadcaster/JointStateBroadcaster
+#   ros__parameters: {}
+
+# diff_drive_controller:
+#   type: diff_drive_controller/DiffDriveController
+#   left_wheel_names: [ "left_wheel_joint" ]
+#   right_wheel_names: [ "right_wheel_joint" ]
+#   cmd_vel_timeout: 0.5
+#   wheel_separation: 0.160
+#   wheel_radius: 0.033
+
+# arm_controller:
+#   type: position_controllers/FollowJointTrajectoryController
+#   joints:
+#     - joint1
+#     - joint2
+#     - joint3
+#     - joint4
+#     - joint5
+#     - joint6
+
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+
+joint_state_broadcaster:
+  type: joint_state_broadcaster/JointStateBroadcaster
+  ros__parameters: {}
+
+diff_drive_controller:
+  type: diff_drive_controller/DiffDriveController
+  ros__parameters:
+    left_wheel_names: ["left_wheel_joint"]
+    right_wheel_names: ["right_wheel_joint"]
+    publish_rate: 50
+    cmd_vel_timeout: 0.25
+    use_stamped_vel: false
+    wheel_separation: 0.16
+    wheel_radius: 0.033
+
+arm_controller:
+  type: joint_trajectory_controller/JointTrajectoryController
+  ros__parameters:
+    joints:
+      - joint1
+      - joint2
+      - joint3
+      - joint4
+      - joint5
+      - joint6
+    interface_name: position
+    command_interfaces: ["position"]
+    state_interfaces: ["position"]

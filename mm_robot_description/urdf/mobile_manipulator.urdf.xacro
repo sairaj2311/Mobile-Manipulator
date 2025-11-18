@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="mobile_manipulator">
+
+  <!-- Include TurtleBot3 base URDF -->
+  <xacro:include filename="$(find turtlebot3_description)/urdf/turtlebot3_burger.urdf"/>
+
+  <!-- Include Doosan A0509 STATIC URDF (no xacro, no control, no gazebo) -->
+  <xacro:include filename="$(find dsr_description2)/urdf/a0509.white.urdf"/>
+
+  <!-- Mount Doosan directly on TB3 base -->
+  <!-- DO NOT CHANGE CHILD LINK YET (keep it simple) -->
+  <joint name="tb3_to_doosan" type="fixed">
+    <parent link="base_link"/>      <!-- TB3 -->
+    <child  link="base_link"/>      <!-- A0509 base -->
+    <origin xyz="0 0 0.24" rpy="0 0 0"/>
+  </joint>
+
+</robot>

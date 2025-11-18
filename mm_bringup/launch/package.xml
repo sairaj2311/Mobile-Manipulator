@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>mm_bringup</name>
+  <version>0.0.1</version>
+  <description>Full simulation bringup for mobile manipulator</description>
+
+  <maintainer email="your@email.com">Your Name</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>launch</depend>
+  <depend>launch_ros</depend>
+  <depend>gazebo_ros</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>mm_robot_description</depend>
+  <depend>mm_nav2_config</depend>
+  <depend>mm_moveit_config</depend>
+  <depend>mm_sensors</depend>
+  <depend>mm_pick_place_mock</depend>
+  <depend>mm_mission_control</depend>
+
+  <export></export>
+</package>

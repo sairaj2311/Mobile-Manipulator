@@ -1,0 +1,24 @@
+sensors:
+  use_sim_time: true
+
+  lidar:
+    topic: "/scan"
+    frame_id: "base_scan"
+    min_range: 0.12
+    max_range: 3.5
+    update_rate: 10.0
+
+  camera:
+    image_topic: "/camera/image_raw"
+    info_topic: "/camera/camera_info"
+    frame_id: "camera_link"
+    width: 640
+    height: 480
+    fps: 30.0
+
+  imu:
+    topic: "/imu"
+    frame_id: "imu_link"
+    update_rate: 100.0
+    noise_density: 0.0001
+    random_walk: 0.0001

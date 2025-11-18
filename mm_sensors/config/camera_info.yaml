@@ -1,0 +1,22 @@
+camera:
+  width: 640
+  height: 480
+  distortion_model: "plumb_bob"
+
+  # No distortion in simulation
+  D: [0.0, 0.0, 0.0, 0.0, 0.0]
+
+  # Simple pinhole camera intrinsics
+  K: [525.0, 0.0, 320.0,
+       0.0, 525.0, 240.0,
+       0.0, 0.0,   1.0]
+
+  R: [1.0, 0.0, 0.0,
+       0.0, 1.0, 0.0,
+       0.0, 0.0, 1.0]
+
+  P: [525.0, 0.0, 320.0, 0.0,
+       0.0, 525.0, 240.0, 0.0,
+       0.0, 0.0,   1.0, 0.0]
+
+  frame_id: "camera_link"
